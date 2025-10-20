@@ -1,0 +1,176 @@
+  <!DOCTYPE html>
+  <html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpără Dacia Logan - AutoVanzari</title>
+    <style>
+      /* Resetări și stiluri de bază */
+      body, h1, h2, h3, p, ul, li, a, button, img {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+      header {
+        background-color: #333;
+        color: #fff;
+        padding: 15px 20px;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav {
+        background-color: #444;
+        padding: 10px 20px;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 15px;
+        font-size: 14px;
+      }
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 20px auto;
+      }
+      /* Layout pentru pagina de detalii auto inspirat din Autovit */
+      .car-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        background: #fff;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .car-images {
+        flex: 1;
+        min-width: 300px;
+      }
+      .car-images img {
+        width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .thumbnail-images {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .thumbnail-images img {
+        width: 70px;
+        height: auto;
+        cursor: pointer;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .car-info {
+        flex: 1;
+        min-width: 300px;
+      }
+      .car-info h2 {
+        margin-bottom: 10px;
+        font-size: 28px;
+        color: #007BFF;
+      }
+      .price {
+        font-size: 24px;
+        color: #d9534f;
+        margin-bottom: 15px;
+      }
+      .specs {
+        margin-bottom: 15px;
+        list-style: none;
+        padding-left: 0;
+      }
+      .specs li {
+        margin-bottom: 5px;
+      }
+      .description {
+        margin-bottom: 15px;
+      }
+      .btn-buy {
+        background-color: #28a745;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .btn-buy:hover {
+        background-color: #218838;
+      }
+      footer {
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        margin-top: 20px;
+      }
+      @media (max-width: 768px) {
+        .car-details {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>AutoVanzari</h1>
+      </div>
+    </header>
+    <nav>
+      <div class="container">
+        <a href="proiect2.html">Acasă</a>
+        <a href="oferte.html">Oferte</a>
+        <a href="contact.html">Contact</a>
+        <a href="despre-noi.html">Despre noi</a>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="car-details">
+        <!-- Secțiunea de imagini -->
+        <div class="car-images">
+          <img id="mainImage" src="1684415313_dacia-logan-8-6_0.jpg" alt="Dacia Logan">
+          <div class="thumbnail-images">
+            <img src="1684415313_dacia-logan-8-6_2.jpg" alt="Imagine 1" onclick="document.getElementById('mainImage').src=this.src">
+            <img src="imagesss.webp" alt="Imagine 2" onclick="document.getElementById('mainImage').src=this.src">
+            <img src="1684415313_dacia-logan-8-6_0.jpg" alt="Imagine 3" onclick="document.getElementById('mainImage').src=this.src">
+          </div>
+        </div>  
+        <!-- Secțiunea de informații auto -->
+        <div class="car-details">
+          <img class="main-img" src="Dacia_Logo_new.jpg" alt="Dacia Logan" width="30" height="30">
+          <h2>Preț: 8,500 EUR</h2>
+          <ul class="specs">
+            <li>
+              <img src="360_F_171132449_uK0OO5XHrjjaqx5JUbJOIoCC3GZP84Mt.jpg" alt="Icon Calendar" width="30" height="30">
+              <strong>An fabricație:</strong> 2018
+            </li>
+            <li>
+              <img src="check-engine-symbol-on-a-white-background-icon-illustration-vector.jpg" alt="Icon Combustibil" width="30" height="30">
+              <strong>Combustibil:</strong> Benzină
+            </li>
+            <li>
+              <img src="1941470-200.png" alt="Icon Kilometraj" width="30" height="30">
+              <strong>Kilometraj:</strong> 75,000 km
+            </li>
+            <li>
+              <img src="icon-of-a-spray-paint-can-vector.jpg" alt="Icon Culoare" width="30" height="30">
+              <strong>Culoare:</strong> Alb
+            </li>
+          </ul>
+          <div class="description">
+            <p>Dacia Logan este o mașină fiabilă și economică, ideală pentru condusul urban. Oferă un raport calitate-preț excelent, fiind una dintre cele mai populare opțiuni din segmentul său.</p>
+          </div>
+          <button onclick="window.location.href='contact.html'">Cumpară acum</button>
+        </div>

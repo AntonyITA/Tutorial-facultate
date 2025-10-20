@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferte Exclusive - LuxuryAuto</title>
+  <meta name="description" content="Descoperă cele mai bune oferte pentru mașini de lux premium la LuxuryAuto. BMW, Mercedes, Audi, Porsche, Rolls-Royce și alte mărci de elită.">
+  <meta name="keywords" content="mașini de lux la reducere, oferte auto premium, vânzări auto de lux, BMW, Mercedes, Audi, Porsche">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --gold: #e1d308;
+      --dark-bg: rgba(0, 0, 0, 0.85);
+      --gold-light: rgba(225, 211, 8, 0.2);
+      --red: #c82333;
+      --green: #28a745;
+      --blue: #17a2b8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in;
+    }
+
+    /* Header Styles */
+    .main-header {
+      position: relative;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .logo-design img {
+      width: 80px;
+      margin: 1rem auto;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 5px var(--gold));
+    }
+
+    /* Navigation */
+    .navbar {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 1rem 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-link {
+      font-size: 1.1rem;
+      margin: 0 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      color: white !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Offer Hero Section */
+    .offer-hero {
+      text-align: center;
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .offer-hero h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      animation: slideInLeft 1s ease-out;
+    }
+
+    .offer-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .offer-tag {
+      background: var(--gold);
+      color: #000;
+      padding: 0.8rem 2.5rem;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 1rem 0;
+      animation: pulse 2s infinite;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      padding: 2rem 0;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(5px);
+    }
+
+    .filter-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid var(--gold);
+      padding: 0.6rem 2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      transform: translateY(-3px);
+    }
+
+    /* Offer Counter */
+    .offer-counter {
+      text-align: center;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+    }
+
+    .offer-counter span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Category Section */
+    .category-section {
+      margin: 5rem 0;
+      position: relative;
+    }
+
+    .category-title {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .category-title h3 {
+      display: inline-block;
+      font-size: 2.5rem;
+      font-weight: 300;
+      font-family: 'Merriweather', serif;
+      padding: 0 2rem;
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9));
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-title::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gold);
+      z-index: 0;
+    }
+
+    /* Offer List */
+    .offer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 0 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .offer-card {
+      background: rgba(30, 30, 30, 0.8);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s forwards;
+    }
+
+    .offer-card:nth-child(1) { animation-delay: 0.2s; }
+    .offer-card:nth-child(2) { animation-delay: 0.4s; }
+    .offer-card:nth-child(3) { animation-delay: 0.6s; }
+    .offer-card:nth-child(4) { animation-delay: 0.8s; }
+
+    .offer-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(225, 211, 8, 0.3);
+    }
+
+    .offer-badge {
+      position: absolute;
+      top: 15px;
+      right: -30px;
+      background: var(--red);
+      color: white;
+      padding: 0.5rem 2rem;
+      transform: rotate(45deg);
+      font-size: 0.9rem;
+      width: 120px;
+      text-align: center;
+      font-weight: 600;
+      z-index: 11;
+    }
+
+    .offer-badge.green {
+      background: var(--green);
+    }
+
+    .offer-badge.blue {
+      background: var(--blue);
+    }
+
+    .car-image-container {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .carousel-images {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+    
+    .carousel-images img {
+      min-width: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      color: var(--gold);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .offer-card:hover .carousel-btn {
+      opacity: 1;
+    }
+    
+    .carousel-btn.prev {
+      left: 15px;
+    }
+    
+    .carousel-btn.next {
+      right: 15px;
+    }
+    
+    .carousel-dots {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 10;
+    }
+    
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .carousel-dot.active {
+      background: var(--gold);
+      transform: scale(1.2);
+    }
+
+    .offer-details {
+      padding: 1.5rem;
+    }
+
+    .offer-details h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .offer-details .text-muted {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-bottom: 0.5rem;
+    }
+
+    .car-features {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .car-features span {
+      display: flex;
+      align-items: center;
+    }
+
+    .car-features i {
+      margin-right: 5px;
+      color: var(--gold);
+    }
+
+    .pricing {
+      margin: 1.2rem 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #888;
+      margin-right: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .new-price {
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .price-drop {
+      color: var(--red);
+      font-weight: 600;
+      margin-left: 5px;
+      font-size: 1rem;
+    }
+
+    .btn-offer {
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .btn-offer i {
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-offer:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.4);
+    }
+
+    .btn-offer:hover i {
+      transform: translateX(5px);
+    }
+
+    /* View More Button */
+    .view-more {
+      text-align: center;
+      margin: 4rem 0;
+    }
+
+    .btn-view-more {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 1rem 3rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view-more:hover {
+      background: var(--gold);
+      color: #000;
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid var(--gold);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: white;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-icons a {
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold);
+      transform: translateY(-5px) scale(1.2);
+    }
+
+    .copyright {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: black;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      text-decoration: none;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.4);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .offer-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .category-title h3 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        height: 50vh;
+      }
+      
+      .offer-hero {
+        padding: 3rem 1rem;
+      }
+      
+      .offer-hero h2 {
+        font-size: 2rem;
+      }
+      
+      .offer-list {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+      }
+      
+      .filter-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-btn {
+        width: 80%;
+        margin-bottom: 0.5rem;
+      }
+      
+      .category-title h3 {
+        font-size: 1.8rem;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-header {
+        height: 40vh;
+      }
+      
+      .offer-hero h2 {
+        font-size: 1.8rem;
+      }
+      
+      .offer-tag {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+      }
+      
+      .category-title h3 {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+      }
+      
+      .car-features {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Video Header -->
+  <header class="main-header">
+    <video autoplay muted loop class="header-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a-race-track-39851-large.mp4" type="video/mp4">
+    </video>
+    <div class="container text-center">
+      <div class="logo-design">
+        <img src="LUXURY.png" alt="LuxuryAuto Logo">
+        <h1 class="text-gold mb-3">LuxuryAuto</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="proiect2.html">Acasă</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="oferte.html">Oferte</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="despre-noi.html">Despre Noi</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offer Hero Section -->
+  <section class="offer-hero">
+    <div class="container">
+      <h2>Oferte Exclusive</h2>
+      <p>Descoperă cele mai bune prețuri pentru automobile de lux premium</p>
+      <div class="offer-tag">Peste 100 de vehicule disponibile</div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="filter-section">
+    <div class="filter-container">
+      <div class="filter-group">
+        <button class="filter-btn active">Toate</button>
+        <button class="filter-btn">SUV</button>
+        <button class="filter-btn">Sport</button>
+        <button class="filter-btn">Limuzine</button>
+        <button class="filter-btn">Electrice</button>
+        <button class="filter-btn">Clasice</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="offer-counter">Afișate <span>12</span> din <span>47</span> vehicule disponibile</div>
+
+  <!-- SUV Section -->
+  <section class="category-section">
+    <div class="category-title">
+      <h3>SUV PREMIUM</h3>
+    </div>
+    
+    <div class="offer-list">
+      <!-- Oferta 1 - Range Rover -->
+      <div class="offer-card">
+        <div class="offer-badge">Reducere</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/58f39354-2dbd-4381-aee5-89337b1d8bd1_01e67112-395b-4f81-ac54-25305c57b512.jpg/1920x1080.webp" alt="Range Rover - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/58f39354-2dbd-4381-aee5-89337b1d8bd1_a8204f70-a52b-4a2a-9406-103b356c1e90.jpg/1920x1080.webp" alt="Range Rover - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/58f39354-2dbd-4381-aee5-89337b1d8bd1_340ec283-c25d-4870-86ca-afaeaa0b31af.jpg/1920x1080.webp" alt="Range Rover - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Range Rover Velar</h3>
+          <p class="text-muted">2023 • Full Option</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 12.500 km</span>
+            <span><i class="fas fa-horse-head"></i> 340 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="old-price">110.000 EUR</span>
+            <span class="new-price">94.500 EUR</span>
+            <span class="price-drop">-15.500 EUR</span>
+          </div>
+          <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 2 - Bentley Bentayga -->
+      <div class="offer-card">
+        <div class="offer-badge green">Stoc limitat</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/9d1dc51c-e158-400f-8d3a-319a06effa4d_45275c99-7416-4395-bcb0-aa0eda89e8a2.jpg/1920x1080.webp" alt="Bentley Bentayga" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/9d1dc51c-e158-400f-8d3a-319a06effa4d_54e40ca0-a44f-492b-8f0a-8049c8656b68.jpg/1920x1080.webp" alt="Bentley Bentayga - " loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/d2e4720d-e5b8-42ae-9739-5fd2afab8afc_e326bda3-1957-4eaa-a519-82509a0c4f2f.jpg/720x540.webp" alt="Bentley Bentayga - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Bentley Bentayga V8</h3>
+          <p class="text-muted">2022 • Mulliner</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 8.200 km</span>
+            <span><i class="fas fa-horse-head"></i> 550 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">165.000 EUR</span>
+          </div>
+         <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 3 - Mercedes G63 -->
+      <div class="offer-card">
+        <div class="offer-badge blue">Nou</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/cc05e836-0fb6-4612-96ce-7734eae05683_e83a24e5-365d-4dd3-8e5d-1e4ceb19a133.jpg/720x540.webp" alt="Mercedes G63 - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/cc05e836-0fb6-4612-96ce-7734eae05683_742a4cca-95fd-454f-9496-e5c30a431227.jpg/720x540.webp" alt="Mercedes G63 - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/cc05e836-0fb6-4612-96ce-7734eae05683_5ec30c09-b0e7-4e51-b374-3c7bd79c96b6.jpg/720x540.webp" alt="Mercedes G63 - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Mercedes-AMG G63</h3>
+          <p class="text-muted">2024 • Edition 1</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 3.500 km</span>
+            <span><i class="fas fa-horse-head"></i> 585 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">210.000 EUR</span>
+          </div>
+         <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a> 
+        </div>
+      </div>
+
+      <!-- Oferta 4 - Lamborghini Urus -->
+      <div class="offer-card">
+        <div class="offer-badge">Ultimul model</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/e83c43f7-4303-4256-ac7d-4373969f2ab5_ae159f46-323f-40fe-90ef-bf20aab305a8.jpg/720x540.webp" alt="Lamborghini Urus - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/e83c43f7-4303-4256-ac7d-4373969f2ab5_2be9406a-8b68-463d-a500-be37b532b273.jpg/1920x1080.webp" alt="Lamborghini Urus - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/e83c43f7-4303-4256-ac7d-4373969f2ab5_3973f034-4666-4e30-8d8a-ac651212098f.jpg/1920x1080.webp" alt="Lamborghini Urus - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Lamborghini Urus S</h3>
+          <p class="text-muted">2023 • Nero Noctis</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 6.700 km</span>
+            <span><i class="fas fa-horse-head"></i> 666 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">245.000 EUR</span>
+          </div>
+         <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sport Section -->
+  <section class="category-section">
+    <div class="category-title">
+      <h3>SUPERSPORT</h3>
+    </div>
+    
+    <div class="offer-list">
+      <!-- Oferta 5 - Porsche 911 -->
+      <div class="offer-card">
+        <div class="offer-badge green">Stoc limitat</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/52d61ee3-d7c5-48bd-b6b2-81a765f47d62_8e8406a1-8cf4-4ef3-8cde-9a694c581004.jpg/720x540.webp" alt="Porsche 911 - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/52d61ee3-d7c5-48bd-b6b2-81a765f47d62_83e0971e-09d1-4be4-983e-ec0c727bbafe.jpg/720x540.webp" alt="Porsche 911 - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/52d61ee3-d7c5-48bd-b6b2-81a765f47d62_c678beda-f0ca-4011-947f-3afe86649168.jpg/720x540.webp" alt="Porsche 911 - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Porsche 911 Turbo S</h3>
+          <p class="text-muted">2024 • Chrono Package</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 1.200 km</span>
+            <span><i class="fas fa-horse-head"></i> 650 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">215.000 EUR</span>
+          </div>
+        <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 6 - Ferrari Roma -->
+      <div class="offer-card">
+        <div class="offer-badge">Preț special</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/a93f047e-2fcc-43a4-bbc6-5d0f939d1946_e35c96d2-3e13-4ff0-847c-b9571d6f7332.jpg/720x540.webp" alt="Ferrari Roma - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/a93f047e-2fcc-43a4-bbc6-5d0f939d1946_a913fbda-8638-401a-9d74-1f1ee4808ac9.jpg/720x540.webp" alt="Ferrari Roma - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/a93f047e-2fcc-43a4-bbc6-5d0f939d1946_904a477b-2817-4272-afec-0116f8a9ec1a.jpg/720x540.webp" alt="Ferrari Roma - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Ferrari Roma</h3>
+          <p class="text-muted">2023 • Rosso Corsa</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 3.800 km</span>
+            <span><i class="fas fa-horse-head"></i> 620 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">195.000 EUR</span>
+          </div>
+         <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 7 - McLaren 720S -->
+      <div class="offer-card">
+        <div class="offer-badge blue">Rare</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/c444d2d8-5398-4e46-a161-e28886c3d7ce_af9113a4-4eb5-40ea-8c27-5d986d875498.jpg/720x540.webp" alt="McLaren 720S - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/c444d2d8-5398-4e46-a161-e28886c3d7ce_a4aa0f68-0ae4-4443-84b5-5ddad974ea83.jpg/720x540.webp" alt="McLaren 720S - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/c444d2d8-5398-4e46-a161-e28886c3d7ce_2ad400f2-4f0c-43e3-8869-7827d99d593a.jpg/720x540.webp" alt="McLaren 720S - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>McLaren 720S</h3>
+          <p class="text-muted">2022 • Volcano Orange</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 5.300 km</span>
+            <span><i class="fas fa-horse-head"></i> 720 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">185.000 EUR</span>
+          </div>
+        <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 8 - Audi R8 -->
+      <div class="offer-card">
+        <div class="offer-badge">Ultimele bucăți</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/17f371f9-0d65-4d2b-b9ae-8746dc22c3f3_4477c3d9-99f1-488c-8eed-8946a5261448.jpg/720x540.webp" alt="Audi R8 - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/17f371f9-0d65-4d2b-b9ae-8746dc22c3f3_d7386780-1014-4839-b1f4-ff4a470b3f7e.jpg/720x540.webp" alt="Audi R8 - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/17f371f9-0d65-4d2b-b9ae-8746dc22c3f3_373053d3-c7a7-4e94-aa3d-d32feaf95976.jpg/720x540.webp" alt="Audi R8 - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Audi R8 V10 Plus</h3>
+          <p class="text-muted">2023 • Final Edition</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 2.100 km</span>
+            <span><i class="fas fa-horse-head"></i> 620 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">175.000 EUR</span>
+          </div>
+        <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limuzine Section -->
+  <section class="category-section">
+    <div class="category-title">
+      <h3>LIMUZINE DE LUX</h3>
+    </div>
+    
+    <div class="offer-list">
+      <!-- Oferta 9 - Rolls-Royce Phantom -->
+      <div class="offer-card">
+        <div class="offer-badge green">Exclusiv</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/5229f8b0-ef50-4f44-94e6-9a90f6634ca4_a25a8582-7b48-4f8f-aaf8-8deff2f81df3.jpg/720x540.webp" alt="Rolls-Royce Phantom - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/5229f8b0-ef50-4f44-94e6-9a90f6634ca4_f2b2e771-9e05-44f0-83e1-199bf298ad95.jpg/720x540.webp" alt="Rolls-Royce Phantom - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/5229f8b0-ef50-4f44-94e6-9a90f6634ca4_d0ac238d-4293-4584-8225-c9ff12106bdd.jpg/720x540.webp" alt="Rolls-Royce Phantom - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Rolls-Royce Phantom</h3>
+          <p class="text-muted">2023 • Bespoke</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 1.800 km</span>
+            <span><i class="fas fa-horse-head"></i> 571 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">450.000 EUR</span>
+          </div>
+          <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 10 - Mercedes S-Class -->
+      <div class="offer-card">
+        <div class="offer-badge">Reducere</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/b7cad339-ed9d-4252-8046-8a45b922ad81_53c3c896-5350-4325-a755-9c73e72bc4d6.jpg/720x540.webp" alt="Mercedes-Maybach - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/b7cad339-ed9d-4252-8046-8a45b922ad81_18b981c1-9b98-4a65-828c-668b34d2ecc4.jpg/720x540.webp" alt="Mercedes-Maybach - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/b7cad339-ed9d-4252-8046-8a45b922ad81_0498cdd1-565d-4ad1-a12a-d3c727a10cdc.jpg/720x540.webp" alt="Mercedes-Maybach - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Mercedes-Maybach</h3>
+          <p class="text-muted">2024 • 4MATIC</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 3.200 km</span>
+            <span><i class="fas fa-horse-head"></i> 630 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="old-price">235.000 EUR</span>
+            <span class="new-price">210.000 EUR</span>
+            <span class="price-drop">-25.000 EUR</span>
+          </div>
+          <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 11 - BMW 7 Series -->
+      <div class="offer-card">
+        <div class="offer-badge blue">Nou</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/bcee1c3e-275a-44c6-9419-604f0dfed5d3_5db6c0b1-a6af-4fea-ad7c-3814c380f9fd.jpg/720x540.webp" alt="BMW 7 Series - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/bcee1c3e-275a-44c6-9419-604f0dfed5d3_3bc04f94-2c49-4863-b134-0c878537e26c.jpg/720x540.webp" alt="BMW 7 Series - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/bcee1c3e-275a-44c6-9419-604f0dfed5d3_db0bc220-c2fb-4152-b403-9a0ece678ef8.jpg/720x540.webp" alt="BMW 7 Series - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>BMW 750Li xDrive</h3>
+          <p class="text-muted">2024 • Executive</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 1.500 km</span>
+            <span><i class="fas fa-horse-head"></i> 530 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">135.000 EUR</span>
+          </div>
+          <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+
+      <!-- Oferta 12 - Audi A8 -->
+      <div class="offer-card">
+        <div class="offer-badge">Preț negociabil</div>
+        <div class="car-image-container">
+          <div class="carousel-images">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/83417916-0c34-4569-bef9-c036e0ee5029_33cae055-0940-4cbe-ae0d-315101dbe3f5.jpg/720x540.webp" alt="Audi A8 - vedere frontală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/83417916-0c34-4569-bef9-c036e0ee5029_4922b501-cf68-46e3-9e88-1a75fcffa5a9.jpg/720x540.webp" alt="Audi A8 - vedere laterală" loading="lazy">
+            <img src="https://prod.pictures.autoscout24.net/listing-images/83417916-0c34-4569-bef9-c036e0ee5029_c88204be-451f-42cd-bc42-17bfc86d06f8.jpg/720x540.webp" alt="Audi A8 - interior" loading="lazy">
+          </div>
+          <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-dots">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+        <div class="offer-details">
+          <h3>Audi A8 L Horch</h3>
+          <p class="text-muted">2023 • Founder's Edition</p>
+          
+          <div class="car-features">
+            <span><i class="fas fa-tachometer-alt"></i> 5.600 km</span>
+            <span><i class="fas fa-horse-head"></i> 563 CP</span>
+          </div>
+          
+          <div class="pricing">
+            <span class="new-price">155.000 EUR</span>
+          </div>
+          <a href="contact.html"><button class="btn-offer">Detalii <i class="fas fa-arrow-right"></i></button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="view-more">
+    <button class="btn-view-more">Încarcă mai multe vehicule</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="termeni.html">Termeni și condiții</a>
+      <a href="politica-cookies.html">Politica cookies</a>
+      <a href="garantii.html">Garantii</a>
+      <a href="intrebari.html">Întrebări frecvente</a>
+    </div>
+    
+    <div class="social-icons">
+      <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.LinkedIn.com/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    
+    <p class="copyright">&copy; 2025 LuxuryAuto. Toate drepturile rezervate.</p>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" aria-label="Înapoi sus"><i class="fas fa-arrow-up"></i></a>
+
+  <!-- Scripturi -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <script>
+    // Back to Top Button
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 300) {
+        $('.back-to-top').addClass('active');
+      } else {
+        $('.back-to-top').removeClass('active');
+      }
+    });
+    
+    $('.back-to-top').click(function(e) {
+      e.preventDefault();
+      $('html, body').animate({scrollTop: 0}, '300');
+    });
+    
+    // Carousel Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.car-image-container').forEach(container => {
+        const carousel = container.querySelector('.carousel-images');
+        const images = carousel.querySelectorAll('img');
+        const prevBtn = container.querySelector('.carousel-btn.prev');
+        const nextBtn = container.querySelector('.carousel-btn.next');
+        const dots = container.querySelectorAll('.carousel-dot');
+        
+        let currentIndex = 0;
+        const totalImages = images.length;
+        
+        function showImage(index) {
+          carousel.style.transform = `translateX(-${index * 100}%)`;
+          
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+          showImage(currentIndex);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+          currentIndex = (currentIndex + 1) % totalImages;
+          showImage(currentIndex);
+        });
+        
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            currentIndex = index;
+            showImage(currentIndex);
+          });
+        });
+        
+        // Auto-rotate carousel
+        let interval = setInterval(() => {
+          currentIndex = (currentIndex + 1) % totalImages;
+          showImage(currentIndex);
+        }, 5000);
+        
+        // Pause on hover
+        container.addEventListener('mouseenter', () => {
+          clearInterval(interval);
+        });
+        
+        container.addEventListener('mouseleave', () => {
+          interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalImages;
+            showImage(currentIndex);
+          }, 5000);
+        });
+        
+        showImage(0);
+      });
+
+      // Filter Functionality
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Here you would add actual filtering logic
+          const filter = this.textContent.toLowerCase();
+          console.log('Filtering by:', filter);
+        });
+      });
+      
+      // View More Button
+      document.querySelector('.btn-view-more').addEventListener('click', function() {
+        alert('Funcționalitatea de încărcare a mai multor vehicule va fi implementată în versiunea finală!');
+      });
+      
+      // Animate elements on scroll
+      function animateOnScroll() {
+        $('.offer-card').each(function() {
+          const elementPosition = $(this).offset().top;
+          const scrollPosition = $(window).scrollTop() + $(window).height() - 100;
+          
+          if (scrollPosition > elementPosition) {
+            $(this).css('animation', 'fadeInUp 0.6s forwards');
+          }
+        });
+      }
+      
+      // Run on load and scroll
+      $(document).ready(function() {
+        animateOnScroll();
+      });
+      
+      $(window).scroll(function() {
+        animateOnScroll();
+      });
+    });
+  </script>
+</body>
+</html>

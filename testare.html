@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxuryAuto - Vânzări Auto de Lux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e1d308;
+      --dark-bg: rgba(0, 0, 0, 0.85);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('pexels-photo-2387793.jpeg');
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-overlay {
+      padding: 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .logo-design img {
+      width: 60px;
+      margin: 1rem auto;
+    }
+
+    nav {
+      background: var(--dark-bg);
+      padding: 1rem 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-link {
+      font-size: 1.1rem;
+      margin: 0 1.5rem;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .carousel-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      border: 3px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .carousel-item {
+      height: 500px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .car-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .car-item {
+      background: var(--dark-bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .car-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .car-item img {
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .btn-details {
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    footer {
+      margin-top: auto;
+      background: var(--dark-bg);
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-overlay">
+      <div class="logo-design">
+        <img src="LUXURY.png" alt="LuxuryAuto Logo">
+        <h1 class="text-center mb-3">LuxuryAuto</h1>
+      </div>
+      <p class="lead">Excelență în Automobile de Lux</p>
+    </div>
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <div class="collapse navbar-collapse justify-content-center">
+          <a class="nav-link text-white" href="#">Acasă</a>
+          <a class="nav-link text-white" href="oferte.html">Oferte</a>
+          <a class="nav-link text-white" href="contact.html">Contact</a>
+          <a class="nav-link text-white" href="despre-noi.html">Despre noi</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="carousel-container">
+      <div id="mainCarousel" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active" style="background-image: url('2026_rolls-royce_black_badge_spectre_1_1600x1200.jpg')"></div>
+          <div class="carousel-item" style="background-image: url('2025_bentley_flying_spur_1_1600x1200.jpg')"></div>
+          <div class="carousel-item" style="background-image: url('bmw_750li_xdrive_19_0.jpg')"></div>
+        </div>
+        <a class="carousel-control-prev" href="#mainCarousel" role="button" data-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </a>
+        <a class="carousel-control-next" href="#mainCarousel" role="button" data-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <h2 class="text-center mb-5">Flota noastră</h2>
+      <div class="car-list">
+        <div class="car-item">
+          <img src="bmw_x5.jpg" alt="BMW X5">
+          <div class="p-4">
+            <h3>BMW X5</h3>
+            <p class="text-muted">Preț: 50,000 EUR</p>
+            <button class="btn-details w-100">Detalii Complete</button>
+          </div>
+        </div>
+
+        <div class="car-item">
+          <img src="mercedes_s_class.jpg" alt="Mercedes S-Class">
+          <div class="p-4">
+            <h3>Mercedes S-Class</h3>
+            <p class="text-muted">Preț: 60,000 EUR</p>
+            <button class="btn-details w-100">Detalii Complete</button>
+          </div>
+        </div>
+
+        <div class="car-item">
+          <img src="audi_a8.jpg" alt="Audi A8">
+          <div class="p-4">
+            <h3>Audi A8</h3>
+            <p class="text-muted">Preț: 55,000 EUR</p>
+            <button class="btn-details w-100">Detalii Complete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center">
+    <p class="mb-0">&copy; 2025 LuxuryAuto. Toate drepturile rezervate.</p>
+  </footer>
+
+  <!-- Scripturi -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

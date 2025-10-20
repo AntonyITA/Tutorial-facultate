@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despre Noi - LuxuryAuto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --gold: #e1d308;
+      --dark-bg: rgba(0, 0, 0, 0.85);
+      --gold-light: rgba(225, 211, 8, 0.2);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Header Styles */
+    .main-header {
+      position: relative;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .logo-design img {
+      width: 80px;
+      margin: 1rem auto;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 5px var(--gold));
+    }
+
+    /* Navigation */
+    .navbar {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 1rem 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-link {
+      font-size: 1.1rem;
+      margin: 0 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      color: white !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Main Content */
+    .section-title {
+      position: relative;
+      margin-bottom: 3rem;
+      font-family: 'Merriweather', serif;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .about-section {
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .about-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(225, 211, 8, 0.2);
+    }
+
+    /* Team */
+    .team-member {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(30, 30, 30, 0.7);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+      background: rgba(40, 40, 40, 0.9);
+      box-shadow: 0 15px 30px rgba(225, 211, 8, 0.2);
+    }
+
+    .team-member img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+  filter: grayscale(30%);
+}
+
+    .team-member:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    .social-links a {
+      color: white;
+      margin: 0 5px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+      transform: scale(1.2);
+    }
+
+    /* Stats */
+    .stats-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      padding: 5rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      transform: scale(1.05);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-family: 'Merriweather', serif;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      background: var(--gold);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      top: 15px;
+      z-index: 1;
+    }
+
+    .left {
+      left: 0;
+    }
+
+    .right {
+      left: 50%;
+    }
+
+    .left::after {
+      right: -10px;
+    }
+
+    .right::after {
+      left: -10px;
+    }
+
+    .timeline-content {
+      padding: 20px;
+      background: rgba(30, 30, 30, 0.8);
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(225, 211, 8, 0.2);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: rgba(30, 30, 30, 0.8);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 1rem;
+      border-left: 3px solid var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(225, 211, 8, 0.2);
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      position: relative;
+    }
+
+    .testimonial-text::before,
+    .testimonial-text::after {
+      content: '"';
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    .client-rating {
+      color: var(--gold);
+      margin: 1rem 0;
+    }
+
+    /* Partners */
+    .partner-logo {
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+
+    .partner-logo:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 3rem 0 1rem;
+      margin-top: 5rem;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      transition: all 0.3s ease;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+      transform: translateX(5px);
+      text-decoration: none;
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 1rem;
+    }
+
+    .newsletter-form input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--gold);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 25px 0 0 25px;
+      width: 70%;
+    }
+
+    .newsletter-form button {
+      background: var(--gold);
+      color: black;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0 25px 25px 0;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #f5e50a;
+      transform: scale(1.05);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: black;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.4);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .main-header {
+        height: 40vh;
+      }
+      
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::after {
+        left: 21px;
+      }
+      
+      .right {
+        left: 0%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Video Header -->
+  <header class="main-header">
+    <video autoplay muted loop class="header-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a-race-track-39851-large.mp4" type="video/mp4">
+    </video>
+    <div class="container text-center">
+      <div class="logo-design">
+        <img src="LUXURY.png" alt="LuxuryAuto Logo">
+        <h1 class="display-4 text-gold mb-3">LuxuryAuto</h1>
+      </div>
+      <p class="lead">Excelență în Automobile de Lux</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="proiect2.html">Acasă</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="oferte.html">Oferte</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="despre-noi.html">Despre Noi</a>
+          </li>
+
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <h2 class="section-title">Despre LuxuryAuto</h2>
+          <p class="lead">De peste 15 ani, LuxuryAuto redefinim standardele în industria auto de lux.</p>
+          <p>Fondată în 2008, LuxuryAuto a devenit rapid un nume de referință în piața auto premium din România. Ne mândrim cu o istorie bogată în excelență și satisfacția clienților noștri.</p>
+          <p>Cu o echipă de experți pasionați și o abordare personalizată, transformăm visul de a deține o mașină de lux într-o realitate accesibilă.</p>
+          <div class="d-flex mt-4">
+            <div class="mr-4">
+              <h3 class="text-gold">15+</h3>
+              <p>Ani de experiență</p>
+            </div>
+            <div class="mr-4">
+              <h3 class="text-gold">500+</h3>
+              <p>Clienți mulțumiți</p>
+            </div>
+            <div>
+              <h3 class="text-gold">50+</h3>
+              <p>Modele premium</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-section p-4">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Showroom LuxuryAuto" class="img-fluid rounded">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Misiunea Noastră</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="about-section p-4 h-100">
+            <div class="text-center mb-3">
+              <i class="fas fa-star fa-3x text-gold"></i>
+            </div>
+            <h3 class="text-center">Calitate Premium</h3>
+            <p class="text-center">Oferim doar vehicule care îndeplinesc cele mai înalte standarde de calitate și performanță.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="about-section p-4 h-100">
+            <div class="text-center mb-3">
+              <i class="fas fa-handshake fa-3x text-gold"></i>
+            </div>
+            <h3 class="text-center">Relații pe Termen Lung</h3>
+            <p class="text-center">Ne construim relațiile pe încredere și transparență, oferind suport continuu clienților noștri.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="about-section p-4 h-100">
+            <div class="text-center mb-3">
+              <i class="fas fa-trophy fa-3x text-gold"></i>
+            </div>
+            <h3 class="text-center">Excelență în Servicii</h3>
+            <p class="text-center">Fiecare client beneficiază de o experiență personalizată și servicii de cea mai înaltă calitate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Echipa Noastră</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Director General">
+            <div class="p-4">
+              <h4>Ion Popescu</h4>
+              <p class="text-gold">Director General</p>
+              <p>Cu peste 20 de ani de experiență în industria auto, Ion a fondat LuxuryAuto cu o viziune clară: excelență în fiecare detaliu.</p>
+              <div class="social-links mt-3">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                <a href="https:/www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Manager Vânzări">
+            <div class="p-4">
+              <h4>Maria Ionescu</h4>
+              <p class="text-gold">Manager Vânzări</p>
+              <p>Specialistă în relații cu clienții premium, Maria transformă așteptările clienților în realitate prin soluții personalizate.</p>
+              <div class="social-links mt-3">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                <a href="htpps://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="team-member">
+            <img src="https://images.unsplash.com/photo-1562788869-4ed32648eb72?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Consultant Senior">
+            <div class="p-4">
+              <h4>Andrei Georgescu</h4>
+              <p class="text-gold">Consultant Senior</p>
+              <p>Expert în automobile de lux, Andrei oferă consultanță de specialitate pentru a găsi vehiculul perfect pentru fiecare client.</p>
+              <div class="social-links mt-3">
+                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section py-5">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3 mb-4">
+          <div class="stat-item">
+            <div class="stat-number" data-count="1500">0</div>
+            <p>Mașini vândute</p>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-item">
+            <div class="stat-number" data-count="98">0</div>
+            <p>Satisfacție clienți (%)</p>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-item">
+            <div class="stat-number" data-count="25">0</div>
+            <p>Mărci reprezentate</p>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-item">
+            <div class="stat-number" data-count="15">0</div>
+            <p>Premii obținute</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Evoluția Noastră</h2>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2008</h3>
+            <p>Fondarea LuxuryAuto cu un showroom mic în centrul Bucureștiului</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>2012</h3>
+            <p>Extinderea afacerii cu un al doilea showroom în Cluj-Napoca</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2015</h3>
+            <p>Lansarea programului de finanțare premium pentru clienți</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>2018</h3>
+            <p>Deschiderea centrului de service autorizat pentru mărci de lux</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>2022</h3>
+            <p>Premiul "Cel mai bun dealer auto premium" în România</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Ce spun clienții noștri</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              Am cumpărat de la LuxuryAuto un Mercedes S-Class și experiența a fost impecabilă de la început până la final.
+            </div>
+            <div class="client-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="client-info">
+              <h5>Mihai Constantinescu</h5>
+              <p>CEO, TechSolutions</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              Profesionalism de cel mai înalt nivel. Echipa LuxuryAuto a găsit exact mașina pe care o doream și au gestionat toate detaliile.
+            </div>
+            <div class="client-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="client-info">
+              <h5>Ana Dumitrescu</h5>
+              <p>Avocat Senior</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              După ce am lucrat cu alți dealeri, LuxuryAuto a fost o revelație. Atenția la detalii și serviciile post-vânzare sunt de neegalat.
+            </div>
+            <div class="client-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <div class="client-info">
+              <h5>Radu Popovici</h5>
+              <p>Antreprenor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners Section -->
+  <section class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Partenerii Noștri</h2>
+      <div class="row align-items-center">
+        <div class="col-6 col-md-3 mb-4 text-center">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/1200px-BMW.svg.png" alt="BMW" class="img-fluid partner-logo" style="max-height: 60px;">
+        </div>
+        <div class="col-6 col-md-3 mb-4 text-center">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/1200px-Mercedes-Logo.svg.png" alt="Mercedes" class="img-fluid partner-logo" style="max-height: 60px;">
+        </div>
+        <div class="col-6 col-md-3 mb-4 text-center">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/1200px-Audi-Logo_2016.svg.png" alt="Audi" class="img-fluid partner-logo" style="max-height: 60px;">
+        </div>
+        <div class="col-6 col-md-3 mb-4 text-center">
+          <img src="logo rolls royce.png" alt="Rolls Royce" class="img-fluid partner-logo" style="max-height: 60px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="mb-4">Gata să îți găsim mașina de vis?</h2>
+      <p class="lead mb-5">Contactează-ne astăzi pentru o consultație personalizată.</p>
+      <a href="contact.html" class="btn btn-lg btn-gold px-5 py-3" style="background: var(--gold); color: black; font-weight: 600; border-radius: 30px;">Programează o consultație</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="text-gold mb-4">LuxuryAuto</h5>
+          <p>Lider în vânzări de automobile premium și de lux în România, oferind cele mai bune experiențe auto din 2008.</p>
+          <div class="social-links mt-4">
+            <a href="https://www.facebook.com/" class="mr-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+            <a href="https://www.instagram.com/" class="mr-3"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="https://www.linkedin.com/" class="mr-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+            <a href="https://www.youtube.com/"><i class="fab fa-youtube fa-lg"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2 mb-4">
+          <h5 class="text-gold mb-4">Link-uri rapide</h5>
+          <div class="footer-links">
+            <a href="proiect2.html">Acasă</a>
+            <a href="oferte.html">Oferte</a>
+            <a href="contact.html">Contact</a>
+            <a href="despre-noi.html">Despre Noi</a>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="text-gold mb-4">Contact</h5>
+          <p><i class="fas fa-map-marker-alt mr-2 text-gold"></i>Bulevardul Premium 1, București, România</p>
+          <p><i class="fas fa-phone mr-2 text-gold"></i> +40 123 456 789</p>
+          <p><i class="fas fa-envelope mr-2 text-gold"></i> contact@luxuryauto.ro</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="text-gold mb-4">Newsletter</h5>
+          <p>Abonează-te pentru a primi cele mai noi oferte și noutăți.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Emailul tău" required>
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <hr class="my-4 bg-secondary">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; 2025 LuxuryAuto. Toate drepturile rezervate.</p>
+        </div>
+        <div class="col-md-6 text-md-right">
+          <a href="#" class="text-white mr-3">Termeni și condiții</a>
+          <a href="#" class="text-white">Politica de confidențialitate</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <script>
+    // Back to Top Button
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 300) {
+        $('.back-to-top').addClass('active');
+      } else {
+        $('.back-to-top').removeClass('active');
+      }
+    });
+    
+    $('.back-to-top').click(function(e) {
+      e.preventDefault();
+      $('html, body').animate({scrollTop: 0}, '300');
+    });
+    
+    // Animate stats
+    function animateStats() {
+      $('.stat-number').each(function() {
+        var $this = $(this);
+        var countTo = $this.attr('data-count');
+        $({ countNum: 0 }).animate({
+          countNum: countTo
+        }, {
+          duration: 2000,
+          easing: 'swing',
+          step: function() {
+            var num = Math.floor(this.countNum);
+            $this.text(num);
+          },
+          complete: function() {
+            $this.text(this.countNum);
+          }
+        });
+      });
+    }
+    
+    // Only animate when scrolled to
+    $(window).scroll(function() {
+      if ($('.stats-section').offset().top < $(window).scrollTop() + $(window).height() - 100) {
+        if (!$('.stats-section').hasClass('animated')) {
+          $('.stats-section').addClass('animated');
+          animateStats();
+        }
+      }
+    });
+    
+    // Smooth scrolling for navigation
+    $('a[href*="#"]').not('[href="#"]').not('[href="#0"]').click(function(event) {
+      if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
+        var target = $(this.hash);
+        target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+        if (target.length) {
+          event.preventDefault();
+          $('html, body').animate({
+            scrollTop: target.offset().top - 70
+          }, 1000, function() {
+            var $target = $(target);
+            $target.focus();
+            if ($target.is(":focus")) {
+              return false;
+            } else {
+              $target.attr('tabindex','-1');
+              $target.focus();
+            }
+          });
+        }
+      }
+    });
+    
+    // Initialize animations on load
+    $(document).ready(function() {
+      $('.section-title').addClass('animate__animated animate__fadeInUp');
+      
+      // Check if stats section is visible on load
+      if ($('.stats-section').offset().top < $(window).scrollTop() + $(window).height() - 100) {
+        $('.stats-section').addClass('animated');
+        animateStats();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - LuxuryAuto</title>
+  <meta name="description" content="Contactați echipa LuxuryAuto pentru orice întrebări sau solicitări legate de automobilele noastre de lux premium.">
+  <meta name="keywords" content="contact luxuryauto, întrebări mașini de lux, programare showroom, test drive mașini premium">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --gold: #e1d308;
+      --dark-bg: rgba(0, 0, 0, 0.85);
+      --gold-light: rgba(225, 211, 8, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 1s ease-in;
+    }
+
+    /* Header Styles */
+    .main-header {
+      position: relative;
+      height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .logo-design img {
+      width: 80px;
+      margin: 1rem auto;
+      filter: drop-shadow(0 0 5px var(--gold));
+    }
+
+    /* Navigation */
+    .navbar {
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 1rem 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-link {
+      font-size: 1.1rem;
+      margin: 0 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      color: white !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 5rem 0;
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      padding: 0 2rem;
+    }
+
+    .contact-form-container {
+      background: rgba(30, 30, 30, 0.8);
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .contact-form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(225, 211, 8, 0.2);
+    }
+
+    .section-title {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      font-family: 'Merriweather', serif;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .form-control-luxury {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border: 1px solid var(--gold) !important;
+      color: rgb(0, 0, 0) !important;
+      transition: all 0.3s ease;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+    }
+
+    .form-control-luxury:focus {
+      box-shadow: 0 0 15px rgba(225, 211, 8, 0.3) !important;
+      border-color: var(--gold) !important;
+      background: rgba(255, 255, 255, 0.15) !important;
+    }
+
+    .form-control-luxury::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Contact Info */
+    .contact-info-container {
+      background: rgba(30, 30, 30, 0.8);
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .contact-info-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(225, 211, 8, 0.2);
+    }
+
+    .contact-item {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-right: 1rem;
+      min-width: 30px;
+    }
+
+    .contact-text {
+      flex: 1;
+    }
+
+    .contact-text h4 {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .contact-text a {
+      color: white;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .contact-text a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    /* Map */
+    .map-container {
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 2rem;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Button Styles */
+    .btn-gold {
+      background: var(--gold);
+      color: #000 !important;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-gold i {
+      margin-left: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.4);
+    }
+
+    .btn-gold:hover i {
+      transform: translateX(5px);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(20,20,20,0.9));
+      padding: 2rem 0;
+      border-top: 1px solid var(--gold);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      color: black;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      text-decoration: none;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(225, 211, 8, 0.4);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .main-header {
+        height: 40vh;
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-link {
+        margin: 0 0.8rem;
+        font-size: 1rem;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .social-icons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-header {
+        height: 35vh;
+      }
+      
+      .contact-form-container,
+      .contact-info-container {
+        padding: 1.5rem;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Video Header -->
+  <header class="main-header">
+    <video autoplay muted loop class="header-video">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a-race-track-39851-large.mp4" type="video/mp4">
+    </video>
+    <div class="container text-center">
+      <div class="logo-design">
+        <img src="LUXURY.png" alt="LuxuryAuto Logo">
+        <h1 class="text-gold mb-3">LuxuryAuto</h1>
+      </div>
+      <h2 class="text-white">Contactați-ne</h2>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="proiect2.html">Acasă</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="oferte.html">Oferte</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="despre-noi.html">Despre Noi</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <div class="contact-form-container">
+        <h3 class="section-title">Trimiteți un mesaj</h3>
+        <form action="trimite-contact.php" method="post">
+          <div class="form-group">
+            <label>Nume complet</label>
+            <input type="text" name="nume" class="form-control form-control-luxury" placeholder="Introduceți numele" required>
+          </div>
+
+          <div class="form-group">
+            <label>Adresă email</label>
+            <input type="email" name="email" class="form-control form-control-luxury" placeholder="exemplu@domeniu.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Subiect</label>
+            <select name="subiect" class="form-control form-control-luxury" required>
+              <option value="" disabled selected>Selectați subiectul</option>
+              <option value="Intrebare generala">Întrebare generală</option>
+              <option value="Test drive">Programare test drive</option>
+              <option value="Oferta speciala">Informații ofertă specială</option>
+              <option value="Service">Întrebări service</option>
+              <option value="Altele">Altele</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Mesaj</label>
+            <textarea name="mesaj" class="form-control form-control-luxury" rows="5" placeholder="Scrieți mesajul aici..." required></textarea>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn-gold">Trimite mesaj <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info-container">
+        <h3 class="section-title">Date de contact</h3>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Adresă showroom</h4>
+            <p>Bulevardul Premium 1, București, România</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Telefon</h4>
+            <p><a href="tel:+40123456789">+40 123 456 789</a></p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Email</h4>
+            <p><a href="mailto:contact@luxuryauto.ro">contact@luxuryauto.ro</a></p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Program</h4>
+            <p>Luni-Vineri: 09:00 - 18:00</p>
+            <p>Sâmbătă: 10:00 - 15:00</p>
+            <p>Duminică: Închis</p>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.042210442078!2d26.102438515518288!3d44.45118097910197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1f8abf4dee3e7%3A0x240b8b3571d4f9a9!2sBulevardul%20Premium%201%2C%20Bucure%C8%99ti!5e0!3m2!1sen!2sro!4v1623336804117!5m2!1sen!2sro" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="copyright">
+        &copy; 2025 LuxuryAuto. Toate drepturile rezervate.
+      </div>
+      <div class="social-icons">
+        <a href="htpps://www.facebook.com/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="htpps://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.LinkedIn.com/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" aria-label="Înapoi sus"><i class="fas fa-arrow-up"></i></a>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <script>
+    // Back to Top Button
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 300) {
+        $('.back-to-top').addClass('active');
+      } else {
+        $('.back-to-top').removeClass('active');
+      }
+    });
+    
+    $('.back-to-top').click(function(e) {
+      e.preventDefault();
+      $('html, body').animate({scrollTop: 0}, '300');
+    });
+    
+    // Form Submission Animation
+    $('form').submit(function(e) {
+      e.preventDefault();
+      // Here you would add actual form submission logic
+      // For demo purposes, we'll just show an alert
+      alert('Mesajul a fost trimis cu succes! Vă vom contacta în cel mai scurt timp posibil.');
+      this.reset();
+    });
+    
+    // Animate elements on scroll
+    function animateOnScroll() {
+      $('.contact-form-container, .contact-info-container').each(function() {
+        const elementPosition = $(this).offset().top;
+        const scrollPosition = $(window).scrollTop() + $(window).height() - 100;
+        
+        if (scrollPosition > elementPosition) {
+          $(this).css('animation', 'fadeInUp 0.6s forwards');
+        }
+      });
+    }
+    
+    // Run on load and scroll
+    $(document).ready(function() {
+      animateOnScroll();
+    });
+    
+    $(window).scroll(function() {
+      animateOnScroll();
+    });
+  </script>
+</body>
+</html>
